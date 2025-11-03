@@ -1,0 +1,6 @@
+@middleware_practice_code_HostAddress = http://localhost:5264
+
+GET {{middleware_practice_code_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

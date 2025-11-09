@@ -9,6 +9,24 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddCors(option =>
+{
+    option.AddPolicy("ProductionPolicy", builder =>
+     {
+         builder.AllowAnyOrigin()
+                .AllowAnyMethod()
+                .AllowAnyHeader();
+     });
+
+    option.AddPolicy("TestingPolicy", builder =>
+    {
+        builder.WithOrigins("https://testing.example.com")
+               .WithMethods("GET", "POST")
+               .AllowAnyHeader();
+    });
+
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -20,6 +38,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<Authentication>();
 app.UseMiddleware<Logging>();
+app.UseCors("ProductionPolicy");
 
 app.UseHttpsRedirection();
 
